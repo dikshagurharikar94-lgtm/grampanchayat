@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gram Panchayat Platform</title>
+
+    <style>
+        /* 🌈 Smooth Animated Gradient */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #a8edea, #fed6e3, #d4fc79, #96e6a1);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    min-height: 100vh;
+
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* 🌾 Village Background */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef') no-repeat center/cover;
+    opacity: 0.35;
+    z-index: -1;
+}
+
+/* 🏡 Headings (gaon style) */
+h1, h2 {
+    font-family: 'Baloo 2', cursive;
+    letter-spacing: 1px;
+}
+
+/* 🔥 Bigger Text */
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 26px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* 📌 Header */
+header {
+    background: linear-gradient(90deg,#1b5e20,#43a047);
+    color: white;
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* 🔘 Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    flex-wrap: wrap;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 70px;
+    z-index: 999;
+}
+
+nav button, nav select {
+    padding: 10px 16px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: white;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: #e8f5e9;
+    transform: scale(1.05);
+}
+
+/* 📦 Container */
+.container {
+    padding: 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* ✨ Cards */
+.card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* 📍 Location Box */
+.location-group {
+    background: #f1f8e9;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 12px 0;
+    text-align: center;
+}
+
+.loc-btn {
+    background: #2e7d32 !important;
+    color: white !important;
+    padding: 10px 18px !important;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ✍️ Inputs */
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* 🚀 Submit Button */
+button.submit {
+    background: linear-gradient(45deg,#2e7d32,#66bb6a);
+    color: white;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+button.submit:hover {
+    background: #1b5e20;
+}
+
+/* 📊 Status */
+.status {
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+/* 📱 Mobile Fix */
+@media (max-width: 600px) {
+    header { font-size: 16px; }
+    nav { top: 60px; }
+}
+.hidden{
+    display:none; ;
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1 id="mainTitle">🌾 Gram Panchayat Digital Platform</h1>
+</header>
+
+<nav>
+    <button onclick="showSection('home')" id="navHome">Home</button>
+    <button onclick="showSection('report')" id="navReport">Report Issue</button>
+    <button onclick="showSection('myReports')" id="navMy">My Reports</button>
+    <button onclick="showSection('admin')" id="navAdmin">Admin</button>
+    <select onchange="changeLanguage(this.value)" id="langSelect">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="mr">Marathi</option>
+    </select>
+</nav>
+
+<div class="container">
+
+    <div id="home" class="section">
+    <div class="card" style="text-align:center">
+
+        <div style="position:relative; border-radius:15px; overflow:hidden;">
+
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef"
+         style="width:100%; height:250px; object-fit:cover;">
+
+    <div style="
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background: rgba(0,0,0,0.4);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+        color:white;
+        padding:20px;
+    ">
+        <div>
+            <h2 style="font-size:28px;">🌾 Hamara Gaon, Hamari Jimmedari</h2>
+            <p style="font-size:16px;">
+                Gaon ki har samasya ab digital tareeke se solve hogi
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<p id="homeText" style="font-size:18px; font-weight:500;">
+    Aapki awaaz hi hamari taakat hai. Gaon ki har samasya yahan darj karein aur milkar use hal karein.
+</p>
+
+        <!-- 📊 Stats -->
+        <div style="display:flex; justify-content:space-around; margin-top:20px;">
+            <div>
+                <h3 id="totalText">0</h3>
+                <p>Total Issues</p>
+            </div>
+            <div style="color:#2e7d32;">
+                <h3 id="resolvedText">0</h3>
+                <p>Resolved</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+    <div id="report" class="section hidden">
+        <div class="card">
+            <h2 id="reportHeader">Report an Issue</h2>
+
+            <input id="userName" placeholder="Enter Name">
+            <input id="villagerId" placeholder="Villager ID">
+
+            <select id="category">
+                <option>💧 Water</option>
+                <option>⚡ Electricity</option>
+                <option>🌾 Farming</option>
+                <option>🗑️ Garbage</option>
+                <option>🏥 Health</option>
+                <option>🛣️ Road</option>
+                <option>📌 Others</option>
+            </select>
+
+            <textarea id="description" rows="3" placeholder="Describe your issue"></textarea>
+            
+            <div style="display:flex; gap:10px;">
+                <button onclick="startVoice()" style="flex:1; background:#ff9800; color:white;">🎤 Speak</button>
+                <button onclick="stopVoice()" style="flex:1; background:#e53935; color:white;">🛑 Stop</button>
+            </div>
+
+            <div class="location-group">
+                <button type="button" class="loc-btn" onclick="getLocation()">📍 Pin My Location</button>
+                <p id="locationStatus">Location not set</p>
+                <input type="hidden" id="latitude">
+                <input type="hidden" id="longitude">
+            </div>
+
+            <p style="font-size: 13px; margin-bottom: 5px;">Upload Photo (Optional):</p>
+            <input type="file" id="imageFile" accept="image/*">
+
+            <button class="submit" id="submitBtn" onclick="submitIssue()">Submit Complaint</button>
+        </div>
+    </div>
+
+    <div id="myReports" class="section hidden">
+        <div class="card">
+            <h2>My Reported Issues</h2>
+            <div id="reportList"></div>
+        </div>
+    </div>
+
+    <div id="admin" class="section hidden">
+        <div class="card">
+            <h2>Admin Dashboard</h2>
+            <p>Review and update status of village complaints.</p>
+            <div id="adminList"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ============================
+// 🌐 Language Logic
+// ============================
+const translations = {
+    en: {
+        title: "🌾 Gram Panchayat Digital Platform",
+        navHome: "Home", navReport: "Report Issue", navMy: "My Reports", navAdmin: "Admin",
+        reportHeader: "Report an Issue",
+        name: "Enter Name", vId: "Villager ID", desc: "Describe your issue", submit: "Submit Complaint",
+
+        homeText: "Your voice is your power. Report every village issue here and track solutions easily.",
+        totalText: "Total Issues",
+        resolvedText: "Resolved"
+    },
+
+    hi: {
+        title: "🌾 ग्राम पंचायत डिजिटल प्लेटफॉर्म",
+        navHome: "होम", navReport: "शिकायत दर्ज करें", navMy: "मेरी रिपोर्ट", navAdmin: "एडमिन",
+        reportHeader: "समस्या बताएं",
+        name: "अपना नाम लिखें", vId: "ग्रामीण आईडी", desc: "समस्या का वर्णन करें", submit: "शिकायत भेजें",
+
+        homeText: "आपकी आवाज ही आपकी ताकत है। गाँव की हर समस्या यहाँ दर्ज करें और उसके समाधान को ट्रैक करें।",
+        totalText: "कुल समस्याएं",
+        resolvedText: "समाधान हुआ"
+    },
+
+    mr: {
+        title: "🌾 ग्राम पंचायत डिजिटल प्लॅटफॉर्म",
+        navHome: "मुख्यपृष्ठ", navReport: "तक्रार नोंदवा", navMy: "माझ्या तक्रारी", navAdmin: "अॅडमिन",
+        reportHeader: "तक्रार लिहा",
+        name: "नाव लिहा", vId: "ग्रामस्थ आयडी", desc: "समस्येचे वर्णन करा", submit: "तक्रार सबमिट करा",
+
+        homeText: "तुमचा आवाज हीच तुमची ताकद आहे. गावातील प्रत्येक समस्या येथे नोंदवा आणि त्यावर उपाय पहा.",
+        totalText: "एकूण समस्या",
+        resolvedText: "निराकरण झाले"
+    }
+};
+
+function changeLanguage(lang) {
+    const t = translations[lang];
+
+    document.getElementById("mainTitle").innerText = t.title;
+    document.getElementById("navHome").innerText = t.navHome;
+    document.getElementById("navReport").innerText = t.navReport;
+    document.getElementById("navMy").innerText = t.navMy;
+    document.getElementById("navAdmin").innerText = t.navAdmin;
+
+    document.getElementById("reportHeader").innerText = t.reportHeader;
+
+    document.getElementById("userName").placeholder = t.name;
+    document.getElementById("villagerId").placeholder = t.vId;
+    document.getElementById("description").placeholder = t.desc;
+
+    document.getElementById("submitBtn").innerText = t.submit;
+
+    // 🔥 IMPORTANT PART
+    document.getElementById("homeText").innerText = t.homeText;
+    document.getElementById("totalText").innerText = t.totalText;
+    document.getElementById("resolvedText").innerText = t.resolvedText;
+}
+
+
+// ============================
+// 📍 GPS Location Logic
+// ============================
+function getLocation() {
+    const status = document.getElementById("locationStatus");
+    if (!navigator.geolocation) {
+        status.innerText = "❌ Browser does not support GPS";
+        return;
+    }
+    status.innerText = "Locating... 🛰️";
+    navigator.geolocation.getCurrentPosition((pos) => {
+        document.getElementById("latitude").value = pos.coords.latitude;
+        document.getElementById("longitude").value = pos.coords.longitude;
+        status.innerText = `✅ Location Pinned (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+        status.style.color = "#1b5e20";
+    }, () => {
+        status.innerText = "❌ Pin failed. Please enable GPS.";
+    });
+}
+
+// ============================
+// 🎤 Voice Recognition
+// ============================
+let recognition;
+if ('webkitSpeechRecognition' in window) {
+    recognition = new webkitSpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    
+    recognition.onresult = (event) => {
+        let text = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            text += event.results[i][0].transcript;
+        }
+        document.getElementById("description").value = text;
+    };
+}
+
+function startVoice() {
+    const lang = document.getElementById("langSelect").value;
+    recognition.lang = lang === "hi" ? "hi-IN" : lang === "mr" ? "mr-IN" : "en-IN";
+    recognition.start();
+}
+function stopVoice() { recognition.stop(); }
+
+// ============================
+// 📊 Core System Logic
+// ============================
+let issues = JSON.parse(localStorage.getItem('villageIssues')) || [];
+
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    updateUI();
+}
+
+function submitIssue() {
+    const name = document.getElementById("userName").value;
+    const desc = document.getElementById("description").value;
+    const lat = document.getElementById("latitude").value;
+    const lon = document.getElementById("longitude").value;
+    
+    if (!name || !desc) {
+        alert("Please fill in your name and description");
+        return;
+    }
+
+    const newIssue = {
+        id: Date.now(),
+        name,
+        category: document.getElementById("category").value,
+        desc,
+        lat, lon,
+        status: "Pending",
+        date: new Date().toLocaleDateString()
+    };
+
+    issues.push(newIssue);
+    localStorage.setItem('villageIssues', JSON.stringify(issues));
+    alert("✅ Complaint Registered!");
+    
+    // Reset Form
+    document.getElementById("description").value = "";
+    document.getElementById("locationStatus").innerText = "Location not set";
+    showSection('myReports');
+}
+
+function updateUI() {
+    const reportList = document.getElementById("reportList");
+    const adminList = document.getElementById("adminList");
+    reportList.innerHTML = "";
+    adminList.innerHTML = "";
+
+    let resolvedCount = 0;
+
+    issues.forEach(issue => {
+        if(issue.status === "Resolved") resolvedCount++;
+        
+        const mapLink = issue.lat ? `<br><a href="https://www.google.com/maps?q=${issue.lat},${issue.lon}" target="_blank">📍 View Location</a>` : "";
+
+        const cardHTML = `
+            <div class="card" style="border-left: 5px solid ${issue.status === 'Resolved' ? '#4caf50' : '#ffa000'}">
+                <strong>${issue.category}</strong> - <small>${issue.date}</small>
+                <p>${issue.desc}</p>
+                <p>Status: <span class="status">${issue.status}</span>${mapLink}</p>
+            </div>
+        `;
+
+        reportList.innerHTML += cardHTML;
+        
+        // Admin View with actions
+        adminList.innerHTML += `
+            <div class="card">
+                <strong>From: ${issue.name}</strong><br>
+                <span>${issue.desc}</span>${mapLink}
+                <div style="margin-top:10px;">
+                    <button onclick="updateStatus(${issue.id}, 'In Progress')">⏳ Work Started</button>
+                    <button onclick="updateStatus(${issue.id}, 'Resolved')" style="background:#2e7d32; color:white;">✅ Fixed</button>
+                </div>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = issues.length;
+    document.getElementById("resolved").innerText = resolvedCount;
+}
+
+function updateStatus(id, newStatus) {
+    issues = issues.map(i => i.id === id ? {...i, status: newStatus} : i);
+    localStorage.setItem('villageIssues', JSON.stringify(issues));
+    updateUI();
+}
+
+// Initialize
+updateUI();
+
+showSection('home');
+
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.add('hidden');
+    });
+
+    document.getElementById(id).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
